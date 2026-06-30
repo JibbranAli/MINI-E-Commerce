@@ -6,6 +6,12 @@ const dotenv = require("dotenv");
 
 const connectDB = require ("./config/db");
 
+const productRoutes = require("./routes/productRoutes")
+
+
+const orderRoutes = require("./routes/orderRoutes")
+
+
 dotenv.config();
 connectDB();
 
@@ -15,6 +21,13 @@ app.use(cors());
 
 app.use(express.json());
 
+// ROUTES 
+
+app.use("/api/products" , productRoutes);
+app.use("/api/orders", orderRoutes);
+
+
+// HOme Routes 
 app.get("/", (req, res) => {
 	res.send("Mini E-Commerse APP Backedn Running ");
 } );

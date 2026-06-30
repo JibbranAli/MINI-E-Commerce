@@ -1,19 +1,19 @@
-const mangooses = require("mongoose");
+const mongoose = require("mongoose");
 
 const orderSchema = new mongoose.Schema({
 	customerName: {
 		type: String,
-		require: true
+		required: true
 		
 	},
 	phone: {
 		type: String,
-		require: true
+		required: true
 			
 	},
 	address : {
 		type: String,
-		require: true
+		required: true
 		
 	},
 	products : [
@@ -25,7 +25,7 @@ const orderSchema = new mongoose.Schema({
 	],
 	totalAmount: {
 		type: Number,
-		require: true
+		required: true
 	}	
 },
 {
@@ -33,4 +33,4 @@ const orderSchema = new mongoose.Schema({
 }
 );
 
-module.export = mongoose.model("Order",orderSchema );
+module.exports = mongoose.model("Order",orderSchema );
