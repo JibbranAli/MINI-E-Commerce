@@ -1,4 +1,4 @@
-function ProductCard({product}){
+function ProductCard({product, addToCart}){
 	
 	return (
 	
@@ -7,7 +7,8 @@ function ProductCard({product}){
 	<h2> {product.name} </h2>
 	<h3> {product.price} </h3>
 	<p> {product.category} </p>
-	<button> Add TO CART  </button>
+	<button onclick={() => 	addToCart(product)}> Add TO CART  </button>
+	
 	</ div>
 	);
 }

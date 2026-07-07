@@ -59,7 +59,34 @@ color: black;
 
 }
 
+.cart{
+  background: white;
+  margin: 20px;
+  padding: 20px;
+  border-radius: 10px;
+}
+
+.cart-item{
+
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
 
 
+.checkout {
+  background: white;
+  margin: 20px;
+  padding: 20px;
+  border-radius:  10px;
+}
+
+.checkout input ,
+.checkout textarea {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 10px;
+
+}
 
 
