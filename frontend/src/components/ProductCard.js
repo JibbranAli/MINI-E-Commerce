@@ -7,7 +7,7 @@ function ProductCard({product, addToCart}){
 	<h2> {product.name} </h2>
 	<h3> {product.price} </h3>
 	<p> {product.category} </p>
-	<button onclick={() => 	addToCart(product)}> Add TO CART  </button>
+	<button onClick={() => 	addToCart(product)}> Add TO CART  </button>
 	
 	</ div>
 	);

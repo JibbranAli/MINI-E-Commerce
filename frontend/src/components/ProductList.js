@@ -9,39 +9,64 @@ function ProductList ({addToCart}) {
 
     const [ products , setProducts ] = useState([]);
     
-    useEffect(() => {
-
-        fetchProducts();
-
-
-    },[]);
+    const [search , setSearch] =useState("");
 
     const fetchProducts = async() => {
-
         const response = await API.get("/products");
-
         setProducts(response.data);
-        
     };
+
+    useEffect(() => {
+        fetchProducts();
+    } , [] );
+
+    const deleteProduct = async(id) => {
+        await API.delete("/products" + id );
+        fetchProducts();
+
+    };
+
+    const filtered = products.filter((item) =>
+    item.name.toLowerCase().includes(search.toLowerCase())
+    );
+    
+
+
+
+    
     return (
+          <>
+        <input className="search"
+        placeholder="Search Prodcuts ...."
+        value={search}
+        onChange={(e) => setSearch(e.target.value)
 
+        }
+        />
         <div className="product-grid">
-            {
-                products.map ((product) => (
+            {filtered.map( (product) => (
 
+                <div key={product._id} >
                     <ProductCard 
-                        key={product._id}
-                        product={product}
-
+                    product={product}
                     addToCart={addToCart} />
-                )             
-            )
+
+                <button className="delete" onClick={()=> deleteProduct._id} >
+
+                    DELETE
+
+                </button>
+
+
+
+                </div>
+            )) 
             } 
 
 
         </div>
-
+            </>
     );
 }
 
-export default ProductList
+export default ProductList;

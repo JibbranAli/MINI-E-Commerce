@@ -26,7 +26,7 @@ function Cart ({cart , removeFromCart}){
 		
 		    </span>
 		
-		    <button onclick={() => removeFromCart(index)} > 
+		    <button onClick={() => removeFromCart(index)} > 
 		        REMOVE 
 		
 		    </button>
